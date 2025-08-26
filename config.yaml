@@ -1,0 +1,70 @@
+# gRPC Crypto Service Configuration
+
+server:
+  # HTTP/2 transport configuration
+  http:
+    port: 9090
+    max_message_size: 4194304  # 4MB
+    max_header_list_size: 8192
+    
+  # Unix domain socket configuration
+  unix:
+    socket_path: "/tmp/crypto.sock"
+    max_message_size: 4194304  # 4MB
+    max_header_list_size: 8192
+    
+  # Performance tuning
+  performance:
+    boss_threads: 1
+    worker_threads: 0  # 0 = auto-detect (2 * CPU cores)
+    direct_executor: true
+    epoll_enabled: true
+
+client:
+  # Connection timeouts
+  timeouts:
+    connection: 30s
+    request: 10s
+    
+  # Keepalive settings
+  keepalive:
+    time: 10s
+    timeout: 3s
+    permit_without_stream: true
+    
+  # Message size limits
+  limits:
+    max_receive_message_size: 4194304  # 4MB
+    max_send_message_size: 4194304     # 4MB
+
+benchmark:
+  # Test configuration
+  iterations: 1000
+  timeout: 10m
+  
+  # Data sizes for testing
+  data_sizes:
+    small: 64      # 64 bytes
+    medium: 1024   # 1KB
+    large: 65536   # 64KB
+    
+  # Operations to benchmark
+  operations:
+    - PING
+    - ECC_SIGN
+    - RSA_SIGN
+    - AES_ENCRYPT_GCM
+    
+  # RSA key sizes for testing
+  rsa_key_sizes:
+    - 2048
+    - 4096
+    
+  # AES key sizes for testing (in bits)
+  aes_key_sizes:
+    - 128
+    - 256
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

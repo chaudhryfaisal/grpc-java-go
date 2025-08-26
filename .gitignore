@@ -1,0 +1,75 @@
+# gRPC Crypto Service - .gitignore
+
+# Java build artifacts
+**/target/
+**/*.log
+*.jar
+*.war
+*.ear
+**/*.class
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Go build artifacts
+go-client/benchmark/benchmark
+go-client/benchmark/benchmark.test
+**/*.test
+*.out
+
+# Go module cache
+**/vendor/
+
+# Generated protobuf files (can be regenerated)
+**/*.pb.go
+**/generated-sources/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.pid
+
+# Unix socket files
+/tmp/crypto.sock
+*.sock
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Local configuration overrides
+local.yaml
+local.properties
+.env
+.env.local
+
+# Test coverage
+coverage.out
+*.cover
+
+# Benchmark results
+benchmark_results.txt
+*.bench
+
+# Runtime files
+nohup.out

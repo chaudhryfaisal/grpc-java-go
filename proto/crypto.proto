@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package crypto;
+
+option java_package = "com.crypto.proto";
+option java_outer_classname = "CryptoProto";
+option go_package = "github.com/crypto/proto";
+
+service Crypto {
+  rpc Process(RpcRequest) returns (RpcResponse);
+}
+
+enum RpcOperation {
+  PING = 0;
+  ECC_SIGN = 1;
+  RSA_SIGN = 2;
+  RSA_ENCRYPT = 3;
+  RSA_DECRYPT = 4;
+  AES_ENCRYPT_CBC = 5;
+  AES_DECRYPT_CBC = 6;
+  AES_ENCRYPT_GCM = 7;
+  AES_DECRYPT_GCM = 8;
+}
+
+message RpcRequest {
+  RpcOperation operation = 1;
+  uint64 key_size = 2;
+  bytes data = 3;
+  bytes data_2 = 4;
+}
+
+message RpcResponse {
+  bool error = 1;
+  bytes data = 2;
+  uint64 elapsed = 3; // elapsed time for the request in nanoseconds
+}
